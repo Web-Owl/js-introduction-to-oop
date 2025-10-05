@@ -1,0 +1,54 @@
+const f1 = () => { // стрелочная функция
+  console.log(this)
+}
+
+f1() // undefined
+
+function f2() { // обычная функция
+  console.log(this)
+}
+
+f2() // undefined
+
+const obj = {
+  f1, f2,
+}
+
+obj.f1() // undefined
+obj.f2() // { f1: [Function: f1], f2: [Function: f2] }
+
+
+f1.call({ name: 'hexlet' }) // undefined
+f1.bind({ name: 'hexlet' })() // undefined
+
+const company = {
+  f1: () => { // стрелочная функция
+    console.log(this)
+  },
+  f2() { // обычная функция
+    console.log(this)
+  },
+}
+
+company.f1() // undefined
+company.f2() // { f1: [Function: f1], f2: [Function: f2] }
+
+const printer = {
+  items: [1],
+  print() { // важно что внешняя функция имеет контекст
+    // Стрелочная функция определяется внутри функции print,
+    // но вызывается внутри метода forEach
+    this.items.forEach(() => console.log(this.items))
+  },
+}
+
+printer.print() // [1]
+
+const printer1 = {
+  items: [1],
+  print() {
+    this.items.forEach(function () { console.log(this.items) })
+  },
+}
+
+printer1.print() // Error!
