@@ -1,0 +1,91 @@
+const date = new Date()
+// Эта функция извлекает прототип объекта из самого объекта
+const proto = Object.getPrototypeOf(date) // Date {}
+
+// В прототипе хранится не конструктор
+// Что там хранится – узнаем дальше
+proto === Date // false
+
+const numbers = [1, 2]
+Object.getPrototypeOf(numbers) // [] – отображение отличается, но это массив
+
+// Прототипы есть и у конструкторов, которые мы определяем сами
+function Company(name) {
+  this.name = name
+}
+
+const company = new Company()
+Object.getPrototypeOf(company) // Company {}
+
+const obj = {} // То же самое можно сделать так: const obj = new Object();
+// Это функция-конструктор, из которой был получен текущий объект, в нашем случае — Object
+obj.constructor // [Function: Object]
+console.log(obj.constructor())
+// У obj нет своего собственного свойства constructor, оно пришло из прототипа
+Object.hasOwn(obj, 'constructor') // false
+Object.hasOwn(obj, 'name') // false
+obj.name = 'hexlet'
+// Имя есть в самом объекте, потому что мы его только что добавили
+Object.hasOwn(obj, 'name') // true
+
+function Company(name) {
+  this.name = name
+}
+console.log(Company.prototype, Object.getPrototypeOf(new Company()));
+// Одно и то же, полученное разными способами
+// Company.prototype === Object.getPrototypeOf(new Company())
+
+// Добавляем свойство getName (делаем его методом)
+Company.prototype.getName = function getName() {
+  // this по-прежнему зависит от контекста, в котором вызывается
+  return this.name
+}
+
+const company1 = new Company('Hexlet')
+// Свойство доступно!
+console.log(company1.getName()) // => Hexlet
+
+console.log(Object.getPrototypeOf(new Company()));
+
+const company2 = new Company('Google')
+company2.getName = function getName() {
+  return 'Alphabet'
+}
+
+// Этот вызов возьмет свойство из самого объекта
+company2.getName() // Alphabet
+// Этот вызов возьмет значение свойства из прототипа
+company1.getName() // Hexlet
+
+const numbers1 = [1, 3]
+
+// Как только выполнится этот код, все массивы,
+// включая уже созданные, обзаведутся методом last
+Array.prototype.last = function last() {
+  // Такое обращение сработает, ведь this — это ссылка на сам объект,
+  // который в нашем случае является массивом
+  return this[this.length - 1]
+}
+
+numbers1.last() // 3
+
+const numbers2 = [10, 0, -2]
+numbers2.last() // -2
+
+// Пример замены
+// Это запрещенный прием, никогда так не делайте в реальном коде
+Array.prototype.map = function map() {
+  return 'Ehu!'
+}
+
+numbers1.map() // "Ehu!"
+console.log(numbers1.map())
+
+// Очень злой код, который ломает работу метода push
+Array.prototype.push = function push(value) {
+  return this.unshift(value)
+}
+
+const numbers3 = [1, 2]
+numbers.push(3)
+console.log(numbers3) // => [3, 1, 2] !!!

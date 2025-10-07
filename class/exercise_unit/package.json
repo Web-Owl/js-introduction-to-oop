@@ -1,0 +1,16 @@
+{
+  "name": "exercise_unit",
+  "version": "1.0.0",
+  "main": "Cart.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "lodash": "^4.17.21"
+  }
+}
